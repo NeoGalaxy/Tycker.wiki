@@ -1,10 +1,8 @@
-# Tycker
-
 Welcome to the object `Tycker`'s API. It is the main object of the library, containing everything. 
 
 **Table of contents :**
-* [Tycker()](#Tycker())
-* [Tycker.isValid()](#Tycker.isValid())
+* [Tycker](#Tycker)
+* [Tycker.isValid](#Tycker.isValid)
 
 
 ## `Tycker()`
