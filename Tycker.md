@@ -2,7 +2,7 @@ Welcome to the object `Tycker`'s API. It is the main object of the library, cont
 
 **Table of contents :**
 * [Tycker](#Tycker)
-* [Tycker.isValid](#Tycker.isValid)
+* [Tycker.isValid](#Tycker_isValid)
 * [Tycker.def](#Tycker.def)
 * [Tycker.match](#Tycker.match)
 * [Tycker.check](#Tycker.check)
