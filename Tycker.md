@@ -2,11 +2,11 @@ Welcome to the object `Tycker`'s API. It is the main object of the library, cont
 
 **Table of contents :**
 * [Tycker](#Tycker)
-* [Tycker.isValid](#Tycker_isValid)
-* [Tycker.def](#Tycker.def)
-* [Tycker.match](#Tycker.match)
-* [Tycker.check](#Tycker.check)
-* [Tycker.clone](#Tycker.clone)
+* [Tycker.isValid](#TyckerisValid)
+* [Tycker.def](#Tyckerdef)
+* [Tycker.match](#Tyckermatch)
+* [Tycker.check](#Tyckercheck)
+* [Tycker.clone](#Tyckerclone)
 
 
 ## `Tycker()`
