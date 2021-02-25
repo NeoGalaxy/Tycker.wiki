@@ -48,7 +48,7 @@ Defines a new type, to be stored within the `Tycker` instance. The arguments are
 
 Inspired from the `switch` statement. Compares an element to different types. If a type matches, the corresponding function is executed and the result is returned. Otherwise, `fallback` is used (returned or thrown). The arguments are :
 
-`element`: The element to compare. 
+`element`: The element to compare.  
 `matches`: An array containing objects. These objects need to have two fields: one `type`, which should contain a [valid type](), and one `exe`, which should contain a function to be executed if `element` is of type `type`. (Note : since a variable can be of different types at the same time, like `array` and `Object`, the matched type will be the first one specified in the array `matches`)    
 `fallback`: The return value if no type was matched. It `fallback` is an error, then it will be thrown instead of being returned.
 
