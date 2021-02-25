@@ -1,29 +1,48 @@
 Welcome to the object `Tycker`'s API. It is the main object of the library, containing everything. 
 
 **Table of contents :**
+
 * [Tycker](#Tycker)
+* [Tycker.get](#Tyckerget)
 * [Tycker.isValid](#TyckerisValid)
 * [Tycker.def](#Tyckerdef)
+* [Tycker.func](#Tyckerfunc)
 * [Tycker.match](#Tyckermatch)
 * [Tycker.check](#Tyckercheck)
+* [Tycker.cast](#Tyckercast)
+* [Tycker.addCast](#TyckeraddCast)
 * [Tycker.clone](#Tyckerclone)
 
 
-## `Tycker()`
+## `Tycker`
 
-### Usage : `Tycker()`
+**Usage : `Tycker()`**
 
 Alias for `Tycker.clone()`
 
-### Usage : `Tycker(element, type[, except])`
+**Usage : `Tycker(type)`**
 
-Alias for `Tycker.check()`
+Alias for `Tycker.check(type)`
+
+**Usage : `Tycker(element, type[, except])`**
+
+Alias for `Tycker.check(element, type[, except])`
 
 ---
 
-## `Tycker.isValid()`
+## `Tycker.get`
 
-### Usage : `Tycker.isValid(type)`
+**Usage : `Tycker.get(type)`**
+
+Returns the type corresponding to the argument `type`.
+
+`type`: A valid type
+
+---
+
+## `Tycker.isValid`
+
+**Usage : `Tycker.isValid(type)`**
 
 Returns true if the argument `type` is a valid type, and false otherwise. See the [types specification](#Type-Specification).
 
@@ -31,14 +50,19 @@ Returns true if the argument `type` is a valid type, and false otherwise. See th
 
 ## `Tycker.def`
 
-### Usage : `Tycker.def(completeName, typeDescr[, checker[, overwriteChecker]])`
+**Usage : `Tycker.def(options)`**
 
-Defines a new type, to be stored within the `Tycker` instance. The arguments are the following :
+Defines a new type, to be stored within the `Tycker` instance. If defined, the variable options should be an object. The following keys will be checked :
 
-`completeName`: a string being a valid type name, or in the form `name<...subtypes>` where `name` is a valid type name and `subtypes` is a list of valid type names.   
-`typeDescr`: The type itself. Can be anything. If it is an array, an object or a function (assumed to be a class), a default checker will be created.  
-`checker`: a function that, for a given argument, should return `true` if the argument is of the defined type, and `false` otherwise. This function will be called internally to know if an element is of the newly created type.  
-`overwriteChecker`: If manually set to true, the default checker will not be executed to check a given type : only `checker` will. Otherwise (if set to `false` or unset), the default checker will be executed first, and `checker` will be executed after.
+`name`: a string being a valid type name or a string in the form `name<...subtypes>` where `name` is a valid type name and `subtypes` is a list of valid type names. If not specified, the newly created type will not be saved within the Tycker instance.  
+
+`baseType`: a valid type which is the base type or parent type. The checker of `baseType` will be run before the checker of this type. Defaults to `'any'`.  
+
+`checker`: a function that, for a given argument, should return `true` if the argument is of the defined type, and `false` otherwise. This function will be called internally to know if an element is of the newly created type. The argument can be assumed to be of type `baseType`.    
+
+`casts`: an array of casters. See caster section to know what is a caster. 
+
+`force`: If `true`, this type will override any previously defined type of the same name. Be careful when redefining types, because it can result in undefined errors. Defaults to `false`.
 
 ---
 
@@ -83,6 +107,21 @@ function rejoin(arg1, arg2) {
 
 Checks if `arg` is of type `typeObject`. `typeObject` should be a valid type.
 If the check succeeds, `true` will be returned. Otherwise, `fallback` (by default `false`) will be returned, except if it is an error (in which case it will be thrown).
+
+---
+
+## `Tycker.cast`
+
+**Usage : `Tycker.cast(arg, typeObject[, exception])`**
+
+Casts the argument `arg` into the type `typeObject`. `typeObject` should be a valid type.
+If a caster is able to proceed to the cast, the casted variable will be returned. Otherwise, the parameter `exception` will be returned, executed (if it is a function) or raised (if it is an Error).
+
+## `Tycker.addCast`
+
+**Usage : `Tycker.addCast(typename, cast[, typecase])`**
+
+Adds a caster from the type `typecase` into the type `typename` in this second type. `cast` should be a function 
 
 ---
 
