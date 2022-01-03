@@ -22,7 +22,7 @@ Alias for `Tycker.clone()`
 
 **Usage : `Tycker(type)`**
 
-Alias for `Tycker.check(type)`
+Alias for `Tycker.get(type)`
 
 **Usage : `Tycker(element, type[, except])`**
 
